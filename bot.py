@@ -5,7 +5,10 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.types import (
+    ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove,
+    InlineKeyboardMarkup, InlineKeyboardButton
+)
 
 BOT_TOKEN = "8609857801:AAF7_0Vg1DQaiQq673kM32guEZW4B-HwSvY"
 ADMIN_ID = 506518210
@@ -39,6 +42,15 @@ def get_main_keyboard():
         resize_keyboard=True
     )
 
+def get_phone_keyboard():
+    """Клавиатура с кнопкой для отправки контакта"""
+    button = KeyboardButton(text="📱 Отправить мой номер телефона", request_contact=True)
+    return ReplyKeyboardMarkup(
+        keyboard=[[button]],
+        resize_keyboard=True,
+        one_time_keyboard=True
+    )
+
 def get_address_keyboard():
     buttons = []
     for key in ADDRESSES.keys():
@@ -66,7 +78,6 @@ async def notify_admin(booking_data: dict):
     except Exception as e:
         print(f"❌ Ошибка отправки: {e}")
 
-# Команда для сброса состояния
 @dp.message(Command("cancel"))
 async def cmd_cancel(message: types.Message, state: FSMContext):
     await state.clear()
@@ -77,7 +88,7 @@ async def cmd_cancel(message: types.Message, state: FSMContext):
 
 @dp.message(Command("start"))
 async def cmd_start(message: types.Message, state: FSMContext):
-    await state.clear()  # Сбрасываем состояние при старте
+    await state.clear()
     await message.answer(
         "Добро пожаловать в спортивный клуб \"Северная Звезда\"!\n\n"
         "Художественная гимнастика для девочек от 3 до 7+ лет\n\n"
@@ -88,7 +99,7 @@ async def cmd_start(message: types.Message, state: FSMContext):
 
 @dp.message(F.text == "⭐ Записаться на пробное")
 async def start_booking(message: types.Message, state: FSMContext):
-    await state.clear()  # Сбрасываем предыдущее состояние
+    await state.clear()
     await state.set_state(BookingStates.waiting_for_child_name)
     await message.answer("🌸 Как зовут вашу девочку?", reply_markup=ReplyKeyboardRemove())
 
@@ -118,18 +129,22 @@ async def get_address(callback: types.CallbackQuery, state: FSMContext):
     
     await callback.message.edit_text(
         f"✅ Вы выбрали: {full_address}\n\n"
-        f"📞 Теперь отправьте, пожалуйста, ваш номер телефона для связи."
+        f"📱 Нажмите на кнопку ниже, чтобы отправить ваш номер телефона.\n"
+        f"Это займёт всего 1 секунду!"
+    )
+    await callback.message.answer(
+        "👇 Отправьте ваш номер телефона:",
+        reply_markup=get_phone_keyboard()
     )
     await callback.answer()
 
-@dp.message(BookingStates.waiting_for_phone)
-async def get_phone(message: types.Message, state: FSMContext):
-    user_data = await state.get_data()
-    phone = message.text.strip()
+@dp.message(F.contact, BookingStates.waiting_for_phone)
+async def get_phone_contact(message: types.Message, state: FSMContext):
+    """Обработчик, когда пользователь нажал кнопку 'Поделиться контактом'"""
+    contact = message.contact
+    phone = contact.phone_number
     
-    if len(phone) < 10:
-        await message.answer("Пожалуйста, введите корректный номер телефона")
-        return
+    user_data = await state.get_data()
     
     booking_data = {
         "child_name": user_data.get('child_name'),
@@ -147,15 +162,48 @@ async def get_phone(message: types.Message, state: FSMContext):
         f"📍 {user_data.get('full_address')}\n"
         f"📞 {phone}\n\n"
         f"✨ Мы свяжемся с вами для подтверждения записи.\n"
-        f"Первое занятие — БЕСПЛАТНО! 🎁"
+        f"Первое занятие — БЕСПЛАТНО! 🎁",
+        reply_markup=ReplyKeyboardRemove()
     )
     await state.clear()
     await message.answer("Главное меню:", reply_markup=get_main_keyboard())
 
-# Обработчики остальных кнопок — теперь они НЕ зависят от состояния
+@dp.message(BookingStates.waiting_for_phone)
+async def get_phone_manual(message: types.Message, state: FSMContext):
+    """Если пользователь ввёл номер вручную (запасной вариант)"""
+    phone = message.text.strip()
+    
+    if len(phone) < 10:
+        await message.answer("Пожалуйста, введите корректный номер телефона\n\nИли нажмите на кнопку «Отправить мой номер телефона»")
+        return
+    
+    user_data = await state.get_data()
+    
+    booking_data = {
+        "child_name": user_data.get('child_name'),
+        "child_age": user_data.get('child_age'),
+        "address_key": user_data.get('address_key'),
+        "phone": phone,
+        "username": message.from_user.username
+    }
+    
+    await notify_admin(booking_data)
+    
+    await message.answer(
+        f"✅ Запись подтверждена!\n\n"
+        f"👧 {user_data.get('child_name')}, {user_data.get('child_age')} лет\n"
+        f"📍 {user_data.get('full_address')}\n"
+        f"📞 {phone}\n\n"
+        f"✨ Мы свяжемся с вами для подтверждения записи.\n"
+        f"Первое занятие — БЕСПЛАТНО! 🎁",
+        reply_markup=ReplyKeyboardRemove()
+    )
+    await state.clear()
+    await message.answer("Главное меню:", reply_markup=get_main_keyboard())
+
 @dp.message(F.text == "📅 Расписание")
 async def show_schedule(message: types.Message, state: FSMContext):
-    await state.clear()  # Сбрасываем состояние, если было
+    await state.clear()
     await message.answer(
         "📅 *РАСПИСАНИЕ ЗАНЯТИЙ*\n\n"
         "👧 *3–4 года*: Пн / Ср / Пт — 16:00–17:00\n"
@@ -175,7 +223,7 @@ async def show_prices(message: types.Message, state: FSMContext):
         "💪 *Абонемент на 8 занятий* — 2 900 ₽\n"
         "🌟 *Безлимит на месяц* — 4 900 ₽\n"
         "✨ *Разовое занятие* — 700 ₽\n\n"
-        "🎁 *Акция:* Приведи подружку — скидка 20%!",
+        "🎁 *Акция:* Приведи подружку — скидка 20% на следующий абонемент!",
         parse_mode="Markdown"
     )
 
@@ -222,7 +270,7 @@ async def show_contacts(message: types.Message, state: FSMContext):
 async def main():
     print("🤖 Бот 'Северная Звезда' запущен!")
     print("📨 Уведомления для админа 506518210")
-    print("💡 Если бот завис — отправьте /cancel")
+    print("📱 Добавлена кнопка 'Поделиться контактом'")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
