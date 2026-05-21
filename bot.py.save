@@ -1,0 +1,300 @@
+
+
+
+
+
+                                  [ New file ]
+^G Get Help  ^O WriteOut  ^R Read File ^Y Prev Pg   ^K Cut Text  ^C Cur Pos
+^X Exit      ^J Justify   ^W Where is  ^V Next Pg   ^U UnCut Text^T To Spell
+Last login: Thu May 21 21:46:44 on ttys000
+yulia@MacBook-Air-som-tillhor-Ulia ~ % cd ~/Desktop/severnaya_bot
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot % python3 bot.py
+/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/yulia/Desktop/severnaya_bot/bot.py': [Errno 2] No such file or directory
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot % cd ~/Desktop/severnaya_bot
+nano bot.py
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot % python3 bot.py
+/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/yulia/Desktop/severnaya_bot/bot.py': [Errno 2] No such file or directory
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot % >....
+«Дочка бежит на тренировку с улыбкой!»
+
+🗣 *Екатерина, мама Варвары 5 лет:*
+«Осанка стала лучше, очень нравится!»
+"""
+    await message.answer(text, parse_mode="Markdown")
+
+@dp.message(F.text == "📞 Контакты")
+async def show_contacts(message: types.Message):
+    text = f"""
+📞 *КОНТАКТЫ*
+
+📍 {CLUB_ADDRESS}
+📱 {CLUB_PHONE}
+"""
+    await message.answer(text, parse_mode="Markdown")
+
+async def main():
+    print("🤖 Бот 'Северная Звезда' запущен!")
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+EOF
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot %
+yulia@MacBook-Air-som-tillhor-Ulia severnaya_bot % >....
+анятий — 2 900 ₽\n• Безлимит на месяц — 4 900 ₽\n• Разовое занятие — 700 ₽\n\n🎁 Приведи подружку — скидка 20%!")
+
+@dp.message(F.text == "👩<200d>🏫 Тренеры")
+async def show_trainers(message: types.Message):
+    await message.answer("👩<200d>🏫 НАШИ ТРЕНЕРЫ\n\n✨ Анна Васильева — КМС, стаж 10 лет\n✨ Елена Морозова — Мастер спорта")
+
+@dp.message(F.text == "⭐ Отзывы")
+async def show_reviews(message: types.Message):
+  UW PICO 5.09                           New Buffer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                               [ Read 94 lines ]
+^G Get Help  ^O WriteOut  ^R Read File ^Y Prev Pg   ^K Cut Text  ^C Cur Pos
+^X Exit      ^J Justify   ^W Where is  ^V Next Pg   ^U UnCut Text^T To Spell
+    await message.answer("⭐ ОТЗЫВЫ\n\n🗣 Анастасия: «Дочка бежит на тренировку с улыбкой!»\n🗣 Екатерина: «Осанка стала лучше, очень нравится!»")
+
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRem$
+
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+CLUB_NAME = "Северная Звезда"
+CLUB_ADDRESS = "Петрозаводск, ул. Спортивная, 8"
+CLUB_PHONE = "+7 (999) 123-45-67"
+
+logging.basicConfig(level=logging.INFO)
+
+class BookingStates(StatesGroup):
+    waiting_for_child_name = State()
+
+^G Get Help  ^O WriteOut  ^R Read File ^Y Prev Pg   ^K Cut Text  ^C Cur Pos
+^X Exit      ^J Justify   ^W Where is  ^V Next Pg   ^U UnCut Text^T To Spell
+  UW PICO 5.09                      File: bot.py                      Modified
+
+
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRem$
+
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+CLUB_NAME = "Северная Звезда"
+CLUB_ADDRESS = "Петрозаводск, ул. Спортивная, 8"
+CLUB_PHONE = "+7 (999) 123-45-67"
+
+logging.basicConfig(level=logging.INFO)
+
+^G Get Help  ^O WriteOut  ^R Read File ^Y Prev Pg   ^K Cut Text  ^C Cur Pos
+^X Exit      ^J Justify   ^W Where is  ^V Next Pg   ^U UnCut Text^T To Spell
+  UW PICO 5.09                                                                                    File: bot.py                                                                                    Modified
+
+
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
+
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+CLUB_NAME = "Северная Звезда"
+CLUB_ADDRESS = "Петрозаводск, ул. Спортивная, 8"
+CLUB_PHONE = "+7 (999) 123-45-67"
+
+logging.basicConfig(level=logging.INFO)
+
+class BookingStates(StatesGroup):
+    waiting_for_child_name = State()
+    waiting_for_child_age = State()
+    waiting_for_phone = State()
+
+def get_main_keyboard():
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="⭐ Записаться на пробное")],
+            [KeyboardButton(text="📅 Расписание"), KeyboardButton(text="💰 Цены")],
+            [KeyboardButton(text="👩‍🏫 Тренеры"), KeyboardButton(text="⭐ Отзывы")],
+            [KeyboardButton(text="📞 Контакты")]
+        ],
+        resize_keyboard=True
+    )
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher(storage=MemoryStorage())
+
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    await message.answer(f"🌟 Добро пожаловать в {CLUB_NAME}! 🌟\n\nХудожественная гимнастика для девочек 3–6 лет\n\n✨ Первое занятие — БЕСПЛАТНО!\n\n📍 {CLUB_ADDRESS}", reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "⭐ Записаться на пробное")
+async def start_booking(message: types.Message, state: FSMContext):
+    await state.set_state(BookingStates.waiting_for_child_name)
+    await message.answer("🌸 Как зовут вашу девочку?", reply_markup=ReplyKeyboardRemove())
+
+^G Get Help                       ^O WriteOut                       ^R Read File                      ^Y Prev Pg                        ^K Cut Text                       ^C Cur Pos
+^X Exit                           ^J Justify                        ^W Where is                       ^V Next Pg                        ^U UnCut Text                     ^T To Spell
+  UW PICO 5.09                                                                                    File: bot.py                                                                                    Modified
+
+
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
+
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+CLUB_NAME = "Северная Звезда"
+CLUB_ADDRESS = "Петрозаводск, ул. Спортивная, 8"
+CLUB_PHONE = "+7 (999) 123-45-67"
+
+logging.basicConfig(level=logging.INFO)
+
+class BookingStates(StatesGroup):
+    waiting_for_child_name = State()
+    waiting_for_child_age = State()
+    waiting_for_phone = State()
+
+def get_main_keyboard():
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="⭐ Записаться на пробное")],
+            [KeyboardButton(text="📅 Расписание"), KeyboardButton(text="💰 Цены")],
+            [KeyboardButton(text="👩‍🏫 Тренеры"), KeyboardButton(text="⭐ Отзывы")],
+            [KeyboardButton(text="📞 Контакты")]
+        ],
+        resize_keyboard=Trurm bot.py
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
+
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+CLUB_NAME = "Северная Звезда"
+CLUB_ADDRESS = "Петрозаводск, ул. Спортивная, 8"
+CLUB_PHONE = "+7 (999) 123-45-67"
+
+logging.basicConfig(level=logging.INFO)
+
+class BookingStates(StatesGroup):
+    waiting_for_child_name = State()
+    waiting_for_child_age = State()
+    waiting_for_phone = State()
+
+def get_main_keyboard():
+    return ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="⭐ Записаться на пробное")],
+            [KeyboardButton(text="📅 Расписание"), KeyboardButton(text="💰 Цены")],
+            [KeyboardButton(text="👩‍🏫 Тренеры"), KeyboardButton(text="⭐ Отзывы")],
+            [KeyboardButton(text="📞 Контакты")]
+        ],
+        resize_keyboard=True
+    )
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher(storage=MemoryStorage())
+
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    await message.answer(f"🌟 Добро пожаловать в {CLUB_NAME}! 🌟\n\nХудожественная гимнастика для девочек 3–6 лет\n\n✨ Первое занятие — БЕСПЛАТНО!\n\n📍 {CLUB_ADDRESS}", reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "⭐ Записаться на пробное")
+async def start_booking(message: types.Message, state: FSMContext):
+    await state.set_state(BookingStates.waiting_for_child_name)
+    await message.answer("🌸 Как зовут вашу девочку?", reply_markup=ReplyKeyboardRemove())
+
+@dp.message(BookingStates.waiting_for_child_name)
+async def get_child_name(message: types.Message, state: FSMContext):
+    await state.update_data(child_name=message.text)
+    await state.set_state(BookingStates.waiting_for_child_age)
+    await message.answer(f"Сколько лет {message.text}? (напишите цифру от 3 до 6)")
+
+@dp.message(BookingStates.waiting_for_child_age)
+async def get_child_age(message: types.Message, state: FSMContext):
+    age = message.text.strip()
+    if not age.isdigit() or int(age) < 3 or int(age) > 6:
+        await message.answer("Пожалуйста, напишите возраст от 3 до 6 лет цифрой")
+        return
+    await state.update_data(child_age=int(age))
+    await state.set_state(BookingStates.waiting_for_phone)
+    await message.answer("📞 Оставьте ваш номер телефона для связи")
+
+@dp.message(BookingStates.waiting_for_phone)
+async def get_phone(message: types.Message, state: FSMContext):
+    data = await state.get_data()
+    await message.answer(f"✅ Запись подтверждена!\n\n👧 {data.get('child_name')}, {data.get('child_age')} года\n📞 {message.text}\n\n📍 {CLUB_ADDRESS}\n\nМы перезвоним вам для подтверждения!\nПервое занятие — БЕСПЛАТНО 🎁")
+    await state.clear()
+    await message.answer("Главное меню:", reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "📅 Расписание")
+async def show_schedule(message: types.Message):
+    await message.answer("📅 РАСПИСАНИЕ\n\n👧 3–4 года: Пн / Ср / Пт — 16:00–17:00\n👧 4–5 лет: Вт / Чт — 17:15–18:15\n👧 5–6 лет: Пн / Чт — 18:30–19:30\n\n📍 Петрозаводск, ул. Спортивная, 8")
+
+@dp.message(F.text == "💰 Цены")
+async def show_prices(message: types.Message):
+    await message.answer("💰 ЦЕНЫ\n\n• Пробное занятие — 0 ₽\n• Абонемент на 8 занятий — 2 900 ₽\n• Безлимит на месяц — 4 900 ₽\n• Разовое занятие — 700 ₽\n\n🎁 Приведи подружку — скидка 20%!")
+
+@dp.message(F.text == "👩‍🏫 Тренеры")
+async def show_trainers(message: types.Message):
+    await message.answer("👩‍🏫 НАШИ ТРЕНЕРЫ\n\n✨ Анна Васильева — КМС, стаж 10 лет\n✨ Елена Морозова — Мастер спорта")
+
+@dp.message(F.text == "⭐ Отзывы")
+async def show_reviews(message: types.Message):
+    await message.answer("⭐ ОТЗЫВЫ\n\n🗣 Анастасия: «Дочка бежит на тренировку с улыбкой!»\n🗣 Екатерина: «Осанка стала лучше, очень нравится!»")
+
+@dp.message(F.text == "📞 Контакты")
+async def show_contacts(message: types.Message):
+    await message.answer(f"📞 КОНТАКТЫ\n\n📍 {CLUB_ADDRESS}\n📱 {CLUB_PHONE}")
+
+async def main():
+    print("🤖 Бот 'Северная Звезда' запущен!")
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
